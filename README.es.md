@@ -6,6 +6,11 @@
 </h1>
 
 <p align="center">
+  <b>Vidinovi es un programa gratuito de Windows para los jugadores de War Thunder.</b><br>
+  Abre tus batallas terminadas como repeticiones en 3D. También incluye una referencia de vehículos y un overlay para el juego.
+</p>
+
+<p align="center">
   <a href="#instalación"><strong>Descargar para Windows</strong></a> &nbsp; · &nbsp; <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Español</b>
 </p>
 
@@ -13,7 +18,7 @@
   <a href="#overlay">Overlay</a> &nbsp; · &nbsp; <a href="#repeticiones">Repeticiones</a> &nbsp; · &nbsp; <a href="#referencia">Referencia</a> &nbsp; · &nbsp; <a href="https://ko-fi.com/reoptima"><img src="media/ko-fi.png" width="154" alt="Apoyar el desarrollo en Ko-fi"></a>
 </p>
 
-**Vidinovi** incluye un visor de repeticiones en 3D, una referencia de vehículos y un overlay para War Thunder. **Vidinovi Live** permite usar el mismo overlay como programa independiente.
+**Vidinovi Live** es un programa aparte, más pequeño, que solo incluye ese mismo overlay.
 
 **Ninguno de los dos programas** lee ni cambia nunca la memoria del juego, ni le introduce código, ni le envía entrada alguna. Ninguno tiene cuenta ni te pide iniciar sesión.
 
