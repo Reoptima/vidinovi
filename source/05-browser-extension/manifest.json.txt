@@ -1,0 +1,21 @@
+# Copyright © 2026 Reoptima. All rights reserved.
+# The browser extension's manifest, published for reading. No licence is granted.
+
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "0.5.5",
+  "minimum_chrome_version": "120",
+  "default_locale": "en",
+  "permissions": ["storage", "nativeMessaging", "scripting", "alarms"],
+  "optional_host_permissions": ["https://login.gaijin.net/*", "https://char-lw-nl-005-2.warthunder.com/*", "https://char-lw-nl-005-3.warthunder.com/*", "https://char-lw-nl-005-4.warthunder.com/*", "https://char-lw-nl-005-5.warthunder.com/*"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": { "default_title": "__MSG_name__", "default_popup": "popup.html", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "externally_connectable": { "matches": ["http://localhost/*", "http://127.0.0.1/*"] },
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' https://login.gaijin.net https://char-lw-nl-005-2.warthunder.com https://char-lw-nl-005-3.warthunder.com https://char-lw-nl-005-4.warthunder.com https://char-lw-nl-005-5.warthunder.com http://127.0.0.1:18112;"
+  }
+}
