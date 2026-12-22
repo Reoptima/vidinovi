@@ -34,14 +34,3 @@ impl Journal {
         }
     }
 }
-
-// From the overlay's main loop: a left press over a window of the game, written while one stands over the choice.
-if let Some((x, y, w, h)) = game.filter(|_| in_front).and_then(picture_of) {
-    for (_, (cx, cy)) in self.clicked.iter().filter(|(button, _)| *button == "left") {
-        // (written while a window of the game stands over the choice: `tab_trace` replays its closing)
-        if follow.now().0 == "over" {
-            journal.write(now, &format!("press {} {} {w} {h}", cx - x, cy - y));
-        }
-        follow.press(f64::from(cx - x), f64::from(cy - y), f64::from(w), f64::from(h));
-    }
-}

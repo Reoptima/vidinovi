@@ -1,7 +1,7 @@
 <h1 align="center">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="media/cover.webp">
-  <img src="media/cover-motion.webp" width="1080" alt="Vidinovi for War Thunder. Flight instruments, a battle replay, the mission map and the 3D aircraft viewer.">
+  <img src="media/cover-motion.webp" width="1080" alt="Vidinovi for War Thunder. Flight instruments, a battle replay, a missile card and the 3D aircraft viewer.">
 </picture>
 </h1>
 
@@ -22,13 +22,13 @@
 
 **Neither program ever** reads or changes the game’s memory, puts code into the game or sends it any input. Neither has an account or asks you to sign in.
 
-Excerpts of the code that reads the game’s data, captures its window and listens to the keyboard and mouse are in [`source`](source/).
+Excerpts of the code that reads the game’s data, finds its window and reads key states are in [`source`](source/).
 
-**Gaijin’s rules.** Gaijin does not check or approve third-party programs. Its community manager [wrote on 9 June 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) that using the data the game itself gives out on your computer is “generally permissible in forms that cannot be considered an ESP-like overlay”. The overlay does not show where enemy players are, and in simulator battles it does not label mission targets either. Any feature may be removed at Gaijin’s request.
+**Gaijin’s rules.** Gaijin does not check or approve third-party programs. Its community manager [wrote on 9 June 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) that using the data the game itself gives out on your computer is “generally permissible in forms that cannot be considered an ESP-like overlay”. The overlay does not show where enemy players are and labels nothing on the game’s map. Any feature may be removed at Gaijin’s request.
 
 ## Overlay
 
-The overlay displays flight instruments, aircraft warnings and session statistics during a battle. You can choose which items appear in flight, on the scoreboard, on the map and on the vehicle selection screen.
+The overlay displays flight instruments, aircraft warnings and session statistics during a battle. You can choose which items appear in flight, on the scoreboard and on the vehicle selection screen.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="media/layout.webp">
@@ -48,16 +48,7 @@ The counter tracks battles, wins, kills and deaths during a session. You can dis
 
 ### Player statistics
 
-With the optional Vidinovi browser extension, the scoreboard also shows public player statistics from Gaijin’s servers. The extension works in the browser where you are already signed in to Gaijin’s website. It cannot see your password, does not save your sign-in and sends it only to Gaijin. Everything else in the overlay works without it.
-
-<details>
-<summary>Mission targets on the map</summary>
-
-The overlay labels mission targets on the in-game map in arcade and realistic air battles, including Nuclear Escalation. There are no labels in simulator battles. The positions come from the mission file of the installed game. The image below is from the built-in guide.
-
-<p align="center"><img src="media/map.webp" width="500" alt="Mission markers and labels in the overlay guide."></p>
-
-</details>
+Player statistics are off, and neither program collects them. If you want wins, K/D and other public numbers of your battle’s players in the overlay, there is a [separate browser extension](https://github.com/Reoptima/vidinovi-statistics) that you install yourself, and a switch in the settings. The extension asks Gaijin’s servers from your account, and Gaijin has not approved it, so read its page first. Everything else in the overlay works without it.
 
 ## Replays
 
@@ -126,11 +117,11 @@ The installers are not signed with a paid code-signing certificate, so Windows S
 <details>
 <summary>Game data and privacy</summary>
 
-Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. To place the labels on the map, it processes the image of the game window on your computer, only while the labels are switched on and never in simulator battles. While the vehicle selection screen shows the labels, it also looks at a small corner of that image to notice when a game window covers the map. The image is never sent anywhere. Your settings stay on your computer.
+Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. The overlay does not capture the game window and does not track the mouse in the game. Your settings stay on your computer.
 
-The programs use the network in three ways. Vidinovi downloads a battle’s replay from the game’s replay server when you open that battle. If you leave a battle early, both programs also read the end of its replay there, so that the session counter knows whether it was won. Vidinovi fetches War Thunder data tables from the public datamine repository on GitHub when a battle needs them. Both programs check GitHub for a new version, at most once a day; you can turn this off in Settings.
+The programs use the network in two ways. Vidinovi downloads a battle’s replay from the game’s replay server when you open that battle. If you leave a battle early, both programs also read the end of its replay there, so that the session counter knows whether it was won. Both programs check GitHub for a new version, at most once a day; you can turn this off in Settings. The program windows are drawn by Microsoft WebView2, a Windows component that makes its own requests to Microsoft.
 
-**Browser extension (optional).** Gaijin’s servers give player statistics only to a signed-in player, so the extension asks for them from your own browser. It cannot see your password or cookies. It keeps the sign-in in the browser’s memory for no more than 20 minutes, never writes it to disk and sends it only to Gaijin’s servers. Vidinovi receives only the finished statistics; neither the program nor its developer receives your sign-in. The extension has access to five Gaijin addresses, listed in its [manifest](source/05-browser-extension/manifest.json.txt), and asks for statistics only while the program is running. Its source code is available for review in the folder it is installed from. You can switch it off or remove it at any time.
+**Player statistics (optional).** Until you turn them on in the settings, the program opens no port and asks nobody for statistics. Once turned on, it listens on 127.0.0.1:18112 on this computer and answers only the separate [browser extension](https://github.com/Reoptima/vidinovi-statistics). It receives finished public numbers of your battle’s players and never your sign-in.
 
 </details>
 
