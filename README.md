@@ -115,7 +115,7 @@ You only need one installer. Both programs are available in English, Russian, Sp
 
 The installer uses Microsoft WebView2 and downloads it if needed. Installation is per user and does not require administrator rights.
 
-Update downloads are checked against the release checksums. You can check for updates manually in Settings.
+Update downloads are checked against the release checksums. You can check for updates manually in Settings. “Offer beta versions too” is there as well, off by default; on a beta, the same settings take you back to the stable version.
 
 The installers are not signed with a paid code-signing certificate, so Windows SmartScreen may show “Windows protected your PC”. To go on, choose **More info**, then **Run anyway**. Each release includes `SHA256SUMS.txt`; you can compare a downloaded installer with it, for example with `Get-FileHash` in PowerShell.
 
@@ -132,7 +132,7 @@ Excerpts of the code that reads the game’s data, finds its window and reads ke
 | Where | When | What goes out |
 | --- | --- | --- |
 | The game’s replay server | You open a battle in Vidinovi. In both programs also when you left a battle early, so that the session counter knows whether it was won | The number of that battle |
-| GitHub | At most once a day, to look for a new version. You can turn this off in Settings. The new version is downloaded only when you press **Update** | A request for the latest release |
+| GitHub | At most once a day, to look for a new version. You can turn this off in Settings. The new version is downloaded only when you press **Update** | A request for the latest releases |
 | Microsoft WebView2 | This Windows component draws the programs’ windows | Its own requests to Microsoft |
 
 **Player statistics (optional).** Until you turn them on in the settings, the program opens no port and asks nobody for statistics. Once turned on, it listens on 127.0.0.1:18112 on this computer and answers only the separate [browser extension](https://github.com/Reoptima/vidinovi-statistics). It receives finished public numbers of your battle’s players and never your sign-in.

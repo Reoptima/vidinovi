@@ -115,7 +115,7 @@ Basta con instalar uno de los dos programas. Ambos están disponibles en inglés
 
 La instalación se realiza para el usuario actual de Windows sin permisos de administrador. El instalador descarga Microsoft WebView2 si hace falta.
 
-El programa verifica la suma de comprobación del archivo antes de instalar la actualización. También puedes buscar actualizaciones desde los ajustes.
+El programa verifica la suma de comprobación del archivo antes de instalar la actualización. También puedes buscar actualizaciones desde los ajustes. Ahí está además «Ofrecer también versiones beta», desactivado de forma predeterminada; desde una beta puedes volver ahí mismo a la versión estable.
 
 Los instaladores no están firmados con un certificado de pago, por lo que SmartScreen de Windows puede mostrar «Windows protegió su PC». Para continuar, elige «Más información» y después «Ejecutar de todas formas». Cada versión incluye `SHA256SUMS.txt`; puedes comparar con él el instalador descargado, por ejemplo con `Get-FileHash` en PowerShell.
 
@@ -132,7 +132,7 @@ Los fragmentos del código que lee los datos del juego, encuentra su ventana y c
 | Adónde | Cuándo | Qué se envía |
 | --- | --- | --- |
 | El servidor de repeticiones del juego | Abres una batalla en Vidinovi. En ambos programas, también si saliste de una batalla antes de que terminara, para que el contador de sesión sepa si se ganó | El número de esa batalla |
-| GitHub | Como máximo una vez al día, para ver si hay una versión nueva. Puedes desactivarlo en los ajustes. La versión nueva solo se descarga cuando pulsas «Actualizar» | Una consulta de la última versión |
+| GitHub | Como máximo una vez al día, para ver si hay una versión nueva. Puedes desactivarlo en los ajustes. La versión nueva solo se descarga cuando pulsas «Actualizar» | Una consulta de las últimas versiones |
 | Microsoft WebView2 | Este componente de Windows dibuja las ventanas de los programas | Sus propias consultas a Microsoft |
 
 **Estadísticas de jugadores (opcional).** Hasta que las activas en los ajustes, el programa no abre ningún puerto ni pide estadísticas a nadie. Una vez activadas, escucha en 127.0.0.1:18112 en este equipo y solo responde a la [extensión de navegador](https://github.com/Reoptima/vidinovi-statistics) aparte. Recibe los números públicos ya listos de los jugadores de tu batalla y nunca tu sesión.
