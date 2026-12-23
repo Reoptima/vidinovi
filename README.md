@@ -7,26 +7,24 @@
 
 <p align="center">
   <b>Vidinovi is a free Windows program for War Thunder players.</b><br>
-  It opens your finished battles as 3D replays. It also has a vehicle reference and an in-game overlay.
+  It has an overlay for the game, opens your finished battles as 3D replays and includes a vehicle reference.
 </p>
 
 <p align="center">
-  <a href="#installation"><strong>Download for Windows</strong></a> &nbsp; · &nbsp; <b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.es.md">Español</a>
+  <a href="https://github.com/Reoptima/vidinovi/releases/latest"><strong>Download for Windows</strong></a> &nbsp; · &nbsp; <b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
-  <a href="#overlay">Overlay</a> &nbsp; · &nbsp; <a href="#replays">Replays</a> &nbsp; · &nbsp; <a href="#reference">Reference</a> &nbsp; · &nbsp; <a href="https://ko-fi.com/reoptima"><img src="media/ko-fi.png" width="154" alt="Support development on Ko-fi"></a>
+  <a href="#overlay-only-the-numbers-you-want">Overlay</a> &nbsp; · &nbsp; <a href="#replays-watch-your-battles-in-3d">Replays</a> &nbsp; · &nbsp; <a href="#reference-vehicles-missiles-and-bombs">Reference</a> &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#fair-play-and-privacy">Fair play and privacy</a>
 </p>
 
-**Vidinovi Live** is a smaller, separate program with the same overlay and nothing else.
+<p align="center">
+  <a href="https://ko-fi.com/reoptima"><img src="media/ko-fi.png" width="154" alt="Support development on Ko-fi"></a>
+</p>
 
-**Neither program ever** reads or changes the game’s memory, puts code into the game or sends it any input. Neither has an account or asks you to sign in.
+There are two programs: **Vidinovi** has everything below, **Vidinovi Live** is the overlay alone. **Neither ever** reads or changes the game’s memory, puts code into the game or sends it any input. Neither has an account or asks you to sign in. [Gaijin’s rules, and what goes over the network](#fair-play-and-privacy)
 
-Excerpts of the code that reads the game’s data, finds its window and reads key states are in [`source`](source/).
-
-**Gaijin’s rules.** Gaijin does not check or approve third-party programs. Its community manager [wrote on 9 June 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) that using the data the game itself gives out on your computer is “generally permissible in forms that cannot be considered an ESP-like overlay”. The overlay does not show where enemy players are and labels nothing on the game’s map. Any feature may be removed at Gaijin’s request.
-
-## Overlay
+## Overlay: only the numbers you want
 
 The overlay displays flight instruments, aircraft warnings and session statistics during a battle. You can choose which items appear in flight, on the scoreboard and on the vehicle selection screen.
 
@@ -40,7 +38,16 @@ The overlay displays flight instruments, aircraft warnings and session statistic
 - **Presets.** The overlay can switch layouts automatically when you enter an Air RB or Ground RB battle.
 - **Streamer mode.** Hides players’ nicknames, squadron tags and battle numbers in the overlay, in replays and in battle lists. You can turn it on in Settings.
 
-### Session counter
+### Rearrange it in battle with a right-click
+
+Right-click a part to turn it off, make it larger or smaller, or restore its position and size. Right-click an empty spot for a list of all the parts and switch any of them there. The menu works in the layout editor and right over the game, in “Edit over the game”.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/menu.webp">
+  <img src="media/menu-motion.webp" width="720" alt="The session counter is dragged to a new place, then a right-click opens its menu: turn off, larger, smaller, restore position and size.">
+</picture>
+
+### Keep count of your session
 
 The counter tracks battles, wins, kills and deaths during a session. You can display it on the scoreboard while holding **Tab** or keep it visible in flight.
 
@@ -50,7 +57,7 @@ The counter tracks battles, wins, kills and deaths during a session. You can dis
 
 Player statistics are off, and neither program collects them. If you want wins, K/D and other public numbers of your battle’s players in the overlay, there is a [separate browser extension](https://github.com/Reoptima/vidinovi-statistics) that you install yourself, and a switch in the settings. The extension asks Gaijin’s servers from your account, and Gaijin has not approved it, so read its page first. Everything else in the overlay works without it.
 
-## Replays
+## Replays: watch your battles in 3D
 
 Vidinovi finds your battles in the game’s `Replays` folder and downloads the full server replay when you open a battle. You can follow the whole battle on the map or switch to a 3D view behind a player’s aircraft.
 
@@ -61,7 +68,7 @@ Vidinovi finds your battles in the game’s `Replays` folder and downloads the f
 
 The timeline lets you pause, change playback speed and return to any point in the battle. Select an aircraft to see its speed, altitude and damage at that point. The overview above plays at 4× speed.
 
-### Missile launches
+### Follow a missile launch
 
 The 3D replay shows the flight paths of the aircraft and the missile together. You can pause the replay to see when the missile veered away from the aircraft.
 
@@ -72,7 +79,7 @@ The 3D replay shows the flight paths of the aircraft and the missile together. Y
 </picture>
 </a>
 
-## Reference
+## Reference: vehicles, missiles and bombs
 
 The reference lists aircraft, helicopters and ground vehicles from your installation of War Thunder. Vehicle cards show performance data and battle ratings by game mode. You can open a textured 3D model directly from the card.
 
@@ -83,7 +90,7 @@ The reference lists aircraft, helicopters and ground vehicles from your installa
 
 For supported aircraft, the cockpit view includes working displays and helmet-mounted symbology.
 
-### Missiles and bombs
+### Look up a missile or a bomb
 
 You can search and filter the list on the left. The selected card opens on the right with an image, in-game stats and charts. You can save it to your favourites.
 
@@ -96,7 +103,7 @@ You can search and filter the list on the left. The selected card opens on the r
 
 ## Installation
 
-Both programs run on 64-bit Windows 10 and 11. Choose an installer from [Releases](https://github.com/Reoptima/vidinovi/releases).
+Both programs run on 64-bit Windows 10 and 11. Choose an installer in the [latest release](https://github.com/Reoptima/vidinovi/releases/latest).
 
 - **Vidinovi** (`vidinovi-setup.exe`) includes replays, the reference and the overlay.
 - **Vidinovi Live** (`vidinovi-live-…-setup.exe`) runs the overlay on its own.
@@ -114,19 +121,31 @@ The installers are not signed with a paid code-signing certificate, so Windows S
 
 </details>
 
-<details>
-<summary>Game data and privacy</summary>
+## Fair play and privacy
 
-Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. The overlay does not capture the game window and does not track the mouse in the game. Your settings stay on your computer.
+**Gaijin’s rules.** Gaijin does not check or approve third-party programs. Its community manager [wrote on 9 June 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) that using the data the game itself gives out on your computer is “generally permissible in forms that cannot be considered an ESP-like overlay”. The overlay does not show where enemy players are and labels nothing on the game’s map. Any feature may be removed at Gaijin’s request.
 
-The programs use the network in two ways. Vidinovi downloads a battle’s replay from the game’s replay server when you open that battle. If you leave a battle early, both programs also read the end of its replay there, so that the session counter knows whether it was won. Both programs check GitHub for a new version, at most once a day; you can turn this off in Settings. The program windows are drawn by Microsoft WebView2, a Windows component that makes its own requests to Microsoft.
+Excerpts of the code that reads the game’s data, finds its window and reads key states are in [`source`](source/).
+
+**What goes over the network:**
+
+| Where | When | What goes out |
+| --- | --- | --- |
+| The game’s replay server | You open a battle in Vidinovi. In both programs also when you left a battle early, so that the session counter knows whether it was won | The number of that battle |
+| GitHub | At most once a day, to look for a new version. You can turn this off in Settings. The new version is downloaded only when you press **Update** | A request for the latest release |
+| Microsoft WebView2 | This Windows component draws the programs’ windows | Its own requests to Microsoft |
 
 **Player statistics (optional).** Until you turn them on in the settings, the program opens no port and asks nobody for statistics. Once turned on, it listens on 127.0.0.1:18112 on this computer and answers only the separate [browser extension](https://github.com/Reoptima/vidinovi-statistics). It receives finished public numbers of your battle’s players and never your sign-in.
+
+<details>
+<summary>What the programs read on your computer</summary>
+
+Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. The overlay does not capture the game window and does not track the mouse in the game. Your settings stay on your computer.
 
 </details>
 
 <p align="center">
-  <a href="https://github.com/Reoptima/vidinovi/issues">Report an issue</a>
+  <a href="https://github.com/Reoptima/vidinovi/issues/new/choose">Report an issue</a>
 </p>
 
 <p align="center">

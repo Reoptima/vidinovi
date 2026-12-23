@@ -1,0 +1,71 @@
+name: Bug report · Сообщить об ошибке
+description: Something in Vidinovi does not work. · Что-то в Vidinovi не работает.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language you like. Before attaching a picture or a log, check it for names you would not like to show.
+        Пишите на любом удобном языке. Перед тем как приложить снимок или журнал, проверьте, нет ли в нём имён, которые вы не хотите показывать.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? · Что произошло и чего вы ждали?
+      description: Pictures can be dropped right here. · Снимки можно перетащить прямо сюда.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it · Как это повторить
+      placeholder: |
+        1.
+        2.
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program · Программа
+      options: [Vidinovi, Vidinovi Live]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version · Версия
+      description: It is in “About”. · Она написана в окне «О программе».
+      placeholder: 0.2.2
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where · Где
+      options:
+        - Overlay · Оверлей
+        - Session counter · Счётчик сессии
+        - Replays · Повторы
+        - Reference · Справочник
+        - Installation or update · Установка или обновление
+        - Something else · Другое
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System · Система
+      options: [Windows 11, Windows 10]
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game mode, vehicle, screen · Режим, техника, экран
+      description: For the overlay also the game’s window mode; for a replay the battle’s number. · Для оверлея ещё и режим окна игры, для повтора номер боя.
+      placeholder: Air RB, F-15EX, 2560×1440, fullscreen window
+  - type: textarea
+    id: log
+    attributes:
+      label: The overlay’s log · Журнал оверлея
+      description: |
+        Only for the overlay. In its settings turn on “Record a log for a bug report”, repeat what went wrong and save it. A .txt file appears on the desktop; drop it here.
+        Только для оверлея. В его настройках включите «Записать журнал для отчёта об ошибке», повторите то, что сломалось, и сохраните. На рабочем столе появится файл .txt, перетащите его сюда.

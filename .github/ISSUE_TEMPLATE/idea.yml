@@ -1,0 +1,10 @@
+name: Idea · Идея
+description: Something you would like Vidinovi to do. · Чего вам не хватает в Vidinovi.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and when would it help? · Чего не хватает и когда это пригодилось бы?
+    validations:
+      required: true

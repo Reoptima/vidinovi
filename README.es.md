@@ -7,26 +7,24 @@
 
 <p align="center">
   <b>Vidinovi es un programa gratuito de Windows para los jugadores de War Thunder.</b><br>
-  Abre tus batallas terminadas como repeticiones en 3D. También incluye una referencia de vehículos y un overlay para el juego.
+  Tiene un overlay para el juego, abre tus batallas terminadas como repeticiones en 3D e incluye una referencia de vehículos.
 </p>
 
 <p align="center">
-  <a href="#instalación"><strong>Descargar para Windows</strong></a> &nbsp; · &nbsp; <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Español</b>
+  <a href="https://github.com/Reoptima/vidinovi/releases/latest"><strong>Descargar para Windows</strong></a> &nbsp; · &nbsp; <a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Español</b>
 </p>
 
 <p align="center">
-  <a href="#overlay">Overlay</a> &nbsp; · &nbsp; <a href="#repeticiones">Repeticiones</a> &nbsp; · &nbsp; <a href="#referencia">Referencia</a> &nbsp; · &nbsp; <a href="https://ko-fi.com/reoptima"><img src="media/ko-fi.png" width="154" alt="Apoyar el desarrollo en Ko-fi"></a>
+  <a href="#overlay-solo-los-números-que-quieres">Overlay</a> &nbsp; · &nbsp; <a href="#repeticiones-tus-batallas-en-3d">Repeticiones</a> &nbsp; · &nbsp; <a href="#referencia-vehículos-misiles-y-bombas">Referencia</a> &nbsp; · &nbsp; <a href="#instalación">Instalación</a> &nbsp; · &nbsp; <a href="#juego-limpio-y-privacidad">Juego limpio y privacidad</a>
 </p>
 
-**Vidinovi Live** es un programa aparte, más pequeño, que solo incluye ese mismo overlay.
+<p align="center">
+  <a href="https://ko-fi.com/reoptima"><img src="media/ko-fi.png" width="154" alt="Apoyar el desarrollo en Ko-fi"></a>
+</p>
 
-**Ninguno de los dos programas** lee ni cambia nunca la memoria del juego, ni le introduce código, ni le envía entrada alguna. Ninguno tiene cuenta ni te pide iniciar sesión.
+Hay dos programas: **Vidinovi** incluye todo lo que sigue y **Vidinovi Live** es solo el overlay. **Ninguno de los dos** lee ni cambia nunca la memoria del juego, ni le introduce código, ni le envía entrada alguna. Ninguno tiene cuenta ni te pide iniciar sesión. [Las normas de Gaijin y qué sale a la red](#juego-limpio-y-privacidad)
 
-Los fragmentos del código que lee los datos del juego, encuentra su ventana y comprueba qué teclas están pulsadas están en [`source`](source/).
-
-**Normas de Gaijin.** Gaijin no revisa ni aprueba programas de terceros. Su community manager [escribió el 9 de junio de 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) que, en general, se permite usar los datos que el propio juego ofrece en tu equipo, siempre que el overlay no se parezca a un ESP, es decir, que no revele enemigos ocultos. El overlay no muestra dónde están los jugadores del equipo enemigo y no marca nada en el mapa del juego. Cualquier función puede eliminarse a petición de Gaijin.
-
-## Overlay
+## Overlay: solo los números que quieres
 
 El overlay muestra los instrumentos del avión, los avisos sobre los límites de vuelo y las estadísticas de la sesión. Puedes elegir qué datos aparecen durante el vuelo, en el marcador y en la pantalla de selección de vehículo.
 
@@ -40,7 +38,16 @@ El overlay muestra los instrumentos del avión, los avisos sobre los límites de
 - **Preajustes.** El overlay puede cambiar de distribución automáticamente al entrar en una batalla realista aérea o terrestre.
 - **Modo streamer.** Oculta los apodos de los jugadores, las etiquetas de escuadrón y los números de batalla en el overlay, en las repeticiones y en las listas de batallas. Se activa en los ajustes.
 
-### Contador de sesión
+### Cámbialo en plena batalla con el clic derecho
+
+Con el clic derecho sobre una parte puedes desactivarla, hacerla más grande o más pequeña, o restaurar su lugar y tamaño. En un sitio vacío se abre la lista de todas las partes, y ahí mismo se activan o desactivan. El menú funciona en el editor de distribución y directamente sobre el juego, en «Edición sobre el juego».
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="media/menu.webp">
+  <img src="media/menu-motion.webp" width="720" alt="El contador de sesión se arrastra a otro lugar y el clic derecho abre su menú: desactivar, más grande, más pequeño, restaurar lugar y tamaño.">
+</picture>
+
+### Lleva la cuenta de tu sesión
 
 El contador registra las batallas, victorias, bajas y muertes desde el inicio de la sesión. Puedes dejarlo visible en vuelo o mostrarlo en el marcador al mantener pulsada la tecla **Tab**.
 
@@ -50,7 +57,7 @@ El contador registra las batallas, victorias, bajas y muertes desde el inicio de
 
 Las estadísticas de los jugadores están desactivadas y ninguno de los dos programas las recopila. Si quieres ver en el overlay las victorias, el K/D y otros números públicos de los jugadores de tu batalla, hay una [extensión de navegador aparte](https://github.com/Reoptima/vidinovi-statistics) que instalas tú y un interruptor en los ajustes. La extensión pregunta a los servidores de Gaijin desde tu cuenta y Gaijin no la ha aprobado, así que lee primero su página. El resto del overlay funciona sin ella.
 
-## Repeticiones
+## Repeticiones: tus batallas en 3D
 
 Vidinovi busca tus batallas en la carpeta `Replays` del juego. Al abrir una batalla, descarga la repetición completa del servidor. Puedes seguir a todos los jugadores en el mapa o pasar a la vista en 3D desde el avión de un jugador.
 
@@ -61,7 +68,7 @@ Vidinovi busca tus batallas en la carpeta `Replays` del juego. Al abrir una bata
 
 La línea de tiempo permite pausar la repetición, cambiar la velocidad de reproducción y volver a cualquier momento de la batalla. La ficha del avión muestra su velocidad, altitud y daños en el momento seleccionado. La vista general del ejemplo se reproduce a velocidad ×4.
 
-### Lanzamientos de misiles
+### Sigue el lanzamiento de un misil
 
 La repetición permite revisar cada lanzamiento por separado. En la vista en 3D se pueden seguir las trayectorias del avión y del misil y ver en qué momento el misil se desvió.
 
@@ -72,7 +79,7 @@ La repetición permite revisar cada lanzamiento por separado. En la vista en 3D 
 </picture>
 </a>
 
-## Referencia
+## Referencia: vehículos, misiles y bombas
 
 La referencia incluye los aviones, helicópteros y vehículos terrestres de tu instalación de War Thunder. La ficha de cada vehículo muestra sus características y su índice de batalla en cada modo de juego. Desde la ficha puedes abrir el modelo en 3D con texturas.
 
@@ -83,7 +90,7 @@ La referencia incluye los aviones, helicópteros y vehículos terrestres de tu i
 
 En los aviones compatibles se pueden ver las pantallas de la cabina y las indicaciones en el visor del casco.
 
-### Misiles y bombas
+### Busca un misil o una bomba
 
 A la izquierda puedes buscar y filtrar las entradas del catálogo. La ficha de la derecha incluye una imagen, datos del juego y gráficos. Puedes añadir la ficha a favoritos sin salir de la página.
 
@@ -96,7 +103,7 @@ A la izquierda puedes buscar y filtrar las entradas del catálogo. La ficha de l
 
 ## Instalación
 
-Ambos programas funcionan en Windows 10 y 11 de 64 bits. Elige uno de los instaladores en [Releases](https://github.com/Reoptima/vidinovi/releases).
+Ambos programas funcionan en Windows 10 y 11 de 64 bits. Elige uno de los instaladores de la [última versión](https://github.com/Reoptima/vidinovi/releases/latest).
 
 - **Vidinovi** (`vidinovi-setup.exe`) incluye las repeticiones, la referencia y el overlay.
 - **Vidinovi Live** (`vidinovi-live-…-setup.exe`) instala solo el overlay.
@@ -114,19 +121,31 @@ Los instaladores no están firmados con un certificado de pago, por lo que Smart
 
 </details>
 
-<details>
-<summary>Datos del juego y privacidad</summary>
+## Juego limpio y privacidad
 
-Vidinovi usa las repeticiones locales para localizar tus batallas y los modelos de tu instalación del juego para mostrarlas. El overlay obtiene los datos de vuelo de la interfaz web local de War Thunder. También lee el registro y los ajustes del juego en tu equipo para saber el modo de la batalla, qué pantalla del juego está abierta, tus resultados, tus teclas y si el propio juego oculta los apodos. Solo lee esos archivos. El overlay no captura la ventana del juego ni sigue el ratón en el juego. Los ajustes se guardan en tu equipo.
+**Normas de Gaijin.** Gaijin no revisa ni aprueba programas de terceros. Su community manager [escribió el 9 de junio de 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) que, en general, se permite usar los datos que el propio juego ofrece en tu equipo, siempre que el overlay no se parezca a un ESP, es decir, que no revele enemigos ocultos. El overlay no muestra dónde están los jugadores del equipo enemigo y no marca nada en el mapa del juego. Cualquier función puede eliminarse a petición de Gaijin.
 
-Los programas usan la red de dos maneras. Vidinovi descarga la repetición de una batalla desde el servidor de repeticiones del juego cuando abres esa batalla. Si sales de una batalla antes de que termine, ambos programas también leen allí el final de su repetición, para que el contador de sesión sepa si se ganó. Ambos programas consultan GitHub para ver si hay una versión nueva, como máximo una vez al día; puedes desactivarlo en los ajustes. Las ventanas las dibuja Microsoft WebView2, un componente de Windows que hace sus propias consultas a Microsoft.
+Los fragmentos del código que lee los datos del juego, encuentra su ventana y comprueba qué teclas están pulsadas están en [`source`](source/).
+
+**Qué sale a la red:**
+
+| Adónde | Cuándo | Qué se envía |
+| --- | --- | --- |
+| El servidor de repeticiones del juego | Abres una batalla en Vidinovi. En ambos programas, también si saliste de una batalla antes de que terminara, para que el contador de sesión sepa si se ganó | El número de esa batalla |
+| GitHub | Como máximo una vez al día, para ver si hay una versión nueva. Puedes desactivarlo en los ajustes. La versión nueva solo se descarga cuando pulsas «Actualizar» | Una consulta de la última versión |
+| Microsoft WebView2 | Este componente de Windows dibuja las ventanas de los programas | Sus propias consultas a Microsoft |
 
 **Estadísticas de jugadores (opcional).** Hasta que las activas en los ajustes, el programa no abre ningún puerto ni pide estadísticas a nadie. Una vez activadas, escucha en 127.0.0.1:18112 en este equipo y solo responde a la [extensión de navegador](https://github.com/Reoptima/vidinovi-statistics) aparte. Recibe los números públicos ya listos de los jugadores de tu batalla y nunca tu sesión.
+
+<details>
+<summary>Qué leen los programas en tu equipo</summary>
+
+Vidinovi usa las repeticiones locales para localizar tus batallas y los modelos de tu instalación del juego para mostrarlas. El overlay obtiene los datos de vuelo de la interfaz web local de War Thunder. También lee el registro y los ajustes del juego en tu equipo para saber el modo de la batalla, qué pantalla del juego está abierta, tus resultados, tus teclas y si el propio juego oculta los apodos. Solo lee esos archivos. El overlay no captura la ventana del juego ni sigue el ratón en el juego. Los ajustes se guardan en tu equipo.
 
 </details>
 
 <p align="center">
-  <a href="https://github.com/Reoptima/vidinovi/issues">Informar de un error</a>
+  <a href="https://github.com/Reoptima/vidinovi/issues/new/choose">Informar de un error</a>
 </p>
 
 <p align="center">
