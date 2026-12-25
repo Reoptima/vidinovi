@@ -125,6 +125,8 @@ The installers are not signed with a paid code-signing certificate, so Windows S
 
 **Gaijin’s rules.** Gaijin does not check or approve third-party programs. Its community manager [wrote on 9 June 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) that using the data the game itself gives out on your computer is “generally permissible in forms that cannot be considered an ESP-like overlay”. The overlay does not show where enemy players are and labels nothing on the game’s map. Any feature may be removed at Gaijin’s request.
 
+**Not for bug reports.** The numbers and calculations in Vidinovi are its own, not the developer’s data, and they can be wrong. Please do not use them as evidence in bug reports to Gaijin.
+
 Excerpts of the code that reads the game’s data, finds its window and reads key states are in [`source`](source/).
 
 **What goes over the network:**
@@ -140,7 +142,7 @@ Excerpts of the code that reads the game’s data, finds its window and reads ke
 <details>
 <summary>What the programs read on your computer</summary>
 
-Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. The overlay does not capture the game window and does not track the mouse in the game. Your settings stay on your computer.
+Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data and the battle’s event feed from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, the players in it, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. The overlay does not capture the game window and does not track the mouse in the game. When you open the reference, Vidinovi saves the numbers of the current game version on it, up to 3 MB. Your settings stay on your computer.
 
 </details>
 

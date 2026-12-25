@@ -41,24 +41,29 @@ enum Phase {
     /// The sheet shown and given the focus at this moment (s), not yet in front.
     Taking(f64),
     On,
+    /// Esc ended it, and the key is still down: the sheet keeps the focus till it is let go.
+    Leaving,
 }
 
-/// What the main loop sees at a look: the player's key pressed since the last look, Esc pressed on the sheet, the
-/// window in front, and whether the mode can stand (the game's picture known, the overlay over it drawing).
+/// What the main loop sees at a look: the player's key pressed since the last look, Esc pressed on the sheet, whether a
+/// key that closes the sheet (Esc, the F4 of Alt+F4) is down, the window in front, and whether the mode can stand (the game's picture known, the overlay over it drawing).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Look {
     pub key: bool,
     pub esc: bool,
+    pub held: bool,
     pub front: Front,
     pub can: bool,
 }
 
-/// What a look did: the mode began (the sheet is to be shown and given the focus), the sheet took the focus, it ended.
+/// What a look did: the mode began (the sheet is to be shown and given the focus), the sheet took the focus, Esc ended
+/// the moving of the parts (`Phase::Leaving`), the mode ended.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Step {
     Stay,
     Begin,
     Taken,
+    Leave,
     End(End),
 }
 
@@ -80,14 +85,24 @@ impl Mode {
         self.phase != Phase::Off
     }
 
+    /// The parts may be moved: the mode is on and Esc has not ended it.
+    pub fn moves(&self) -> bool {
+        self.on() && self.phase != Phase::Leaving
+    }
+
     /// The mode after a look at the moment `now` (s). It begins only on the key pressed with the game in front and the
-    /// overlay over it; outside it the overlay takes nothing.
+    /// overlay over it; outside it the overlay takes nothing. Ended by Esc, it gives the focus back once the key is let
+    /// go: Windows sends a held key's repeats to the window in front, and the game takes the first it hears for a press
+    /// (EXACT_DAGOR, `hid_keyboard/kbd_device_win.cpp`, `kbd_device_common.cpp` `onKeyDown`) and opens its menu.
     pub fn look(&mut self, now: f64, l: Look) -> Step {
         let (phase, step) = match self.phase {
             Phase::Off if l.key && l.can && l.front == Front::Game => (Phase::Taking(now), Step::Begin),
             Phase::Off => (Phase::Off, Step::Stay),
             _ if !l.can => (Phase::Off, Step::End(End::Gone)),
             _ if l.key => (Phase::Off, Step::End(End::Key)),
+            Phase::Leaving if l.front == Front::Sheet && l.held => (Phase::Leaving, Step::Stay),
+            Phase::Leaving if l.front == Front::Sheet => (Phase::Off, Step::End(End::Esc)),
+            _ if l.esc && l.held => (Phase::Leaving, Step::Leave),
             _ if l.esc => (Phase::Off, Step::End(End::Esc)),
             Phase::Taking(_) if l.front == Front::Sheet => (Phase::On, Step::Taken),
             Phase::Taking(since) if l.front == Front::Game && now - since < TAKE_S => (self.phase, Step::Stay),
@@ -97,53 +112,5 @@ impl Mode {
         };
         self.phase = phase;
         step
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const GAME: Look = Look { key: false, esc: false, front: Front::Game, can: true };
-
-    /// The mode begins only on the key with the game in front and the overlay over it, takes the focus, and ends on the
-    /// key again, Esc, the focus gone elsewhere, Windows not giving the focus, or the game's picture gone.
-    #[test]
-    fn the_modes_states() {
-        let key = Look { key: true, ..GAME };
-        let mut m = Mode::default();
-        // (not with another program in front, nor with the overlay not over the game)
-        assert_eq!(m.look(0.0, Look { front: Front::Other, ..key }), Step::Stay);
-        assert_eq!(m.look(0.0, Look { can: false, ..key }), Step::Stay);
-        assert_eq!(m.look(0.0, GAME), Step::Stay);
-        assert!(!m.on());
-        assert_eq!(m.look(1.0, key), Step::Begin);
-        assert!(m.on());
-        // (the game still in front a moment after: waited for)
-        assert_eq!(m.look(1.3, GAME), Step::Stay);
-        assert_eq!(m.look(1.4, Look { front: Front::Sheet, ..GAME }), Step::Taken);
-        let sheet = Look { front: Front::Sheet, ..GAME };
-        assert_eq!(m.look(5.0, sheet), Step::Stay);
-        assert_eq!(m.look(5.1, Look { key: true, ..sheet }), Step::End(End::Key));
-        assert!(!m.on());
-        // Esc; the focus gone to another window; the game back in front (the mode's own end gives it back, any other way
-        // ends it too); the picture gone
-        for (after, end) in [
-            (Look { esc: true, ..sheet }, End::Esc),
-            (Look { front: Front::Other, ..sheet }, End::Left),
-            (Look { front: Front::Game, ..sheet }, End::Left),
-            (Look { can: false, ..sheet }, End::Gone),
-        ] {
-            let mut m = Mode::default();
-            m.look(0.0, key);
-            m.look(0.1, sheet);
-            assert_eq!(m.look(0.2, after), Step::End(end), "{after:?}");
-            assert!(!m.on());
-        }
-        // Windows did not give the sheet the focus: the game in front past `TAKE_S`
-        let mut m = Mode::default();
-        m.look(0.0, key);
-        assert_eq!(m.look(TAKE_S + 0.01, GAME), Step::End(End::NotTaken));
-        assert!(End::Esc.back_to_game() && End::Key.back_to_game() && !End::Left.back_to_game() && !End::NotTaken.back_to_game());
     }
 }

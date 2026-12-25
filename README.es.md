@@ -125,6 +125,8 @@ Los instaladores no están firmados con un certificado de pago, por lo que Smart
 
 **Normas de Gaijin.** Gaijin no revisa ni aprueba programas de terceros. Su community manager [escribió el 9 de junio de 2026](https://forum.warthunder.com/t/custom-localhost-map-for-air-sim/331827/8) que, en general, se permite usar los datos que el propio juego ofrece en tu equipo, siempre que el overlay no se parezca a un ESP, es decir, que no revele enemigos ocultos. El overlay no muestra dónde están los jugadores del equipo enemigo y no marca nada en el mapa del juego. Cualquier función puede eliminarse a petición de Gaijin.
 
+**No sirve para informes de errores.** Los números y cálculos de Vidinovi son suyos, no son datos del desarrollador, y pueden ser inexactos. No los uses como prueba en los informes de errores del juego.
+
 Los fragmentos del código que lee los datos del juego, encuentra su ventana y comprueba qué teclas están pulsadas están en [`source`](source/).
 
 **Qué sale a la red:**
@@ -140,7 +142,7 @@ Los fragmentos del código que lee los datos del juego, encuentra su ventana y c
 <details>
 <summary>Qué leen los programas en tu equipo</summary>
 
-Vidinovi usa las repeticiones locales para localizar tus batallas y los modelos de tu instalación del juego para mostrarlas. El overlay obtiene los datos de vuelo de la interfaz web local de War Thunder. También lee el registro y los ajustes del juego en tu equipo para saber el modo de la batalla, qué pantalla del juego está abierta, tus resultados, tus teclas y si el propio juego oculta los apodos. Solo lee esos archivos. El overlay no captura la ventana del juego ni sigue el ratón en el juego. Los ajustes se guardan en tu equipo.
+Vidinovi usa las repeticiones locales para localizar tus batallas y los modelos de tu instalación del juego para mostrarlas. El overlay obtiene los datos de vuelo y los sucesos de la batalla de la interfaz web local de War Thunder. También lee el registro y los ajustes del juego en tu equipo para saber el modo de la batalla, sus jugadores, qué pantalla del juego está abierta, tus resultados, tus teclas y si el propio juego oculta los apodos. Solo lee esos archivos. El overlay no captura la ventana del juego ni sigue el ratón en el juego. Al abrir la referencia, Vidinovi también guarda en el equipo los números de la versión actual del juego, hasta 3 MB. Los ajustes se guardan en tu equipo.
 
 </details>
 
