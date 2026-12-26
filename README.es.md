@@ -142,7 +142,7 @@ Los fragmentos del código que lee los datos del juego, encuentra su ventana y c
 <details>
 <summary>Qué leen los programas en tu equipo</summary>
 
-Vidinovi usa las repeticiones locales para localizar tus batallas y los modelos de tu instalación del juego para mostrarlas. El overlay obtiene los datos de vuelo y los sucesos de la batalla de la interfaz web local de War Thunder. También lee el registro y los ajustes del juego en tu equipo para saber el modo de la batalla, sus jugadores, qué pantalla del juego está abierta, tus resultados, tus teclas y si el propio juego oculta los apodos. Solo lee esos archivos. El overlay no captura la ventana del juego ni sigue el ratón en el juego. Al abrir la referencia, Vidinovi también guarda en el equipo los números de la versión actual del juego, hasta 3 MB. Los ajustes se guardan en tu equipo.
+Vidinovi usa las repeticiones locales para localizar tus batallas y los modelos de tu instalación del juego para mostrarlas. El overlay obtiene los datos de vuelo y los sucesos de la batalla de la interfaz web local de War Thunder. También lee el registro y los ajustes del juego en tu equipo para saber el modo de la batalla, sus jugadores, qué pantalla del juego está abierta, tus resultados, tus teclas y si el propio juego oculta los apodos. Solo lee esos archivos. El overlay no captura la ventana del juego ni sigue el ratón en el juego. Al abrir la referencia, Vidinovi también guarda en el equipo los números de la versión actual del juego, hasta 3 MB. Los números de las versiones anteriores, desde la 2.61, vienen con el programa. Los ajustes se guardan en tu equipo.
 
 </details>
 

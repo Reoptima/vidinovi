@@ -142,7 +142,7 @@ Excerpts of the code that reads the game’s data, finds its window and reads ke
 <details>
 <summary>What the programs read on your computer</summary>
 
-Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data and the battle’s event feed from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, the players in it, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. The overlay does not capture the game window and does not track the mouse in the game. When you open the reference, Vidinovi saves the numbers of the current game version on it, up to 3 MB. Your settings stay on your computer.
+Vidinovi reads local replay files to find your battles and uses models from the installed game. The overlay reads flight data and the battle’s event feed from War Thunder’s local web interface. It also reads the game’s log and settings on your computer to know the battle’s mode, the players in it, which game screen is open, your results, your keys and whether the game itself hides nicknames. These files are only read. The overlay does not capture the game window and does not track the mouse in the game. When you open the reference, Vidinovi saves the numbers of the current game version on it, up to 3 MB. The numbers of past versions, from 2.61 on, come with the program. Your settings stay on your computer.
 
 </details>
 
